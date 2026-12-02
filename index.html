@@ -107,6 +107,7 @@ legend{font-weight:800;font-stretch:78%;font-size:24px;line-height:1.1;text-tran
 .pill.off span{opacity:.42}
 .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .grid2 small{font-size:14px;color:var(--mut);font-weight:400}
+.grid2 .pill:last-child:nth-child(odd){grid-column:1/-1}
 .stack1{display:grid;gap:8px}
 .wq{padding-left:44px}
 .wres{list-style:none;margin:6px 0 0;padding:0;border:2px solid var(--line);border-radius:10px;overflow:hidden}
@@ -237,7 +238,7 @@ const $=s=>document.querySelector(s);
 const MAX=5,MAXGEN=3;
 const SESSO=['Uomo','Donna','Altro','Preferisco non dirlo'];
 const ETA=['Meno di 18','18–24','25–34','35–44','45–54','55–64','65 e oltre'];
-const ZONE=[['Nord','sopra Firenze'],['Centro','tra Firenze e Napoli, comprese'],['Sud','sotto Napoli'],['Isole','se attorno hai acqua']];
+const ZONE=[['Nord','sopra Firenze'],['Centro','tra Firenze e Napoli, comprese'],['Sud','sotto Napoli'],['Isole','se attorno hai acqua'],['Estero','fuori dall\'Italia']];
 const POWER=['Il power metal, ma di poco','Il power metal, di parecchio','Il power metal vince anche sul power metal'];
 const MAP={'æ':'ae','ø':'o','œ':'oe','ß':'ss','đ':'d','ł':'l','þ':'th'};
 const norm=s=>s.toLowerCase().replace(/[æøœßđłþ]/g,c=>MAP[c]).normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
