@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>I dischi del 2026 · Si stava meglio quando si stava metal</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=UnifrakturCook:wght@700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: a listener poll for a metal podcast
+   IDEA a photocopied fanzine ballot: black masthead, ruled tick list, five numbered slots to fill
+   PICTURE the ballot itself: the 1.162-row tick list beside the five-slot "cinquina" card
+   COLOUR paper white, ink black, one blood red for ticks and numbers; at night the page inverts
+   TYPE UnifrakturCook for the podcast name, Archivo condensed 800 for titles, Archivo for text
+   LAYOUT laptop: masthead, sticky search, list left + sticky cinquina right; phone: sticky search, full-width list, bottom bar opens the cinquina */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b0b0b);--ink:light-dark(#111111,#f1f0ea);--mut:light-dark(#5c5c5c,#a5a49c);--line:light-dark(#e2e2e2,#2a2a2a);--soft:light-dark(#f4f4f2,#171717);--red:light-dark(#c4111f,#ff4554);--tint:light-dark(#fdecee,#2b0f13);--sh:120px}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip;margin:0}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+body.lock{overflow:hidden}
+.band{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1240px;margin:0 auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.top{background:var(--ink);color:var(--bg);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 2.5rem);padding-bottom:2rem}
+.brand{font:700 clamp(21px,3vw,28px)/1.15 UnifrakturCook,serif;margin:0 0 6px}
+h1{font-family:Archivo,sans-serif;font-weight:800;font-stretch:70%;font-size:clamp(40px,7vw,60px);line-height:1;letter-spacing:-.005em;text-transform:uppercase;margin:0}
+.lead{max-width:60ch;margin:14px 0 0;font-size:17px}
+.draft{display:inline-block;margin:16px 0 0;font-size:13px;border:1px solid currentColor;padding:2px 10px;border-radius:99px}
+.search{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line);padding-block:14px 8px}
+.srow{display:flex;gap:10px}
+.sbox{flex:1;position:relative;display:flex;align-items:center}
+.sbox svg{position:absolute;left:15px;width:20px;height:20px;stroke:var(--mut);fill:none;stroke-width:2.2;pointer-events:none}
+#q{width:100%;height:54px;font:500 17px Archivo,sans-serif;color:var(--ink);background:var(--soft);border:2px solid var(--ink);border-radius:10px;padding:0 46px;-webkit-appearance:none;appearance:none}
+#q::placeholder{color:var(--mut)}
+#q:focus{outline:none;border-color:var(--red);box-shadow:0 0 0 3px color-mix(in srgb,var(--red) 22%,transparent)}
+#q::-webkit-search-cancel-button{display:none}
+#clear{position:absolute;right:6px;width:42px;height:42px;border:0;background:none;color:var(--mut);font-size:26px;line-height:1;cursor:pointer;border-radius:8px}
+#clear:hover{color:var(--ink)}
+#g{height:54px;width:min(34%,230px);font:500 15px Archivo,sans-serif;color:var(--ink);background:var(--soft);border:2px solid var(--line);border-radius:10px;padding:0 10px}
+.meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px;margin-top:8px;font-size:14px;color:var(--mut);min-height:21px}
+#note{color:var(--red);font-weight:700}
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:clamp(24px,4vw,56px);max-width:1240px;margin:0 auto;padding-block:6px 64px}
+.list{list-style:none;margin:0;padding:0}
+.list label{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:2px 14px;align-items:center;padding:12px 10px;border-bottom:1px solid var(--line);cursor:pointer}
+.list label:hover{background:var(--soft)}
+.list input{position:absolute;opacity:0;width:1px;height:1px}
+.box{width:24px;height:24px;border:2px solid var(--ink);border-radius:5px;display:grid;place-items:center;background:var(--bg)}
+.box::after{content:"";width:12px;height:7px;border:solid #fff;border-width:0 0 3px 3px;transform:translateY(-1px) rotate(-45deg);opacity:0}
+input:checked+.box{background:var(--red);border-color:var(--red)}
+input:checked+.box::after{opacity:1}
+input:focus-visible+.box{outline:3px solid color-mix(in srgb,var(--red) 45%,transparent);outline-offset:2px}
+.list .on label{background:var(--tint)}
+.off label{opacity:.42}
+.off label:hover{background:none}
+.t{display:flex;flex-direction:column;line-height:1.3}
+.t b{font-weight:800;font-stretch:85%;font-size:16px;overflow-wrap:anywhere}
+.t span{overflow-wrap:anywhere}
+.gen{font-size:13px;color:var(--mut);white-space:nowrap}
+#empty{padding:32px 10px;color:var(--mut)}
+.panel{position:sticky;top:calc(var(--sh) + 16px);align-self:start;max-height:calc(100vh - var(--sh) - 32px);overflow:auto;border:2px solid var(--ink);border-radius:14px;padding:20px;background:var(--bg)}
+.phead{display:flex;align-items:baseline;gap:12px}
+.phead h2{font-family:Archivo,sans-serif;font-weight:800;font-stretch:72%;font-size:28px;line-height:1.05;text-transform:uppercase;margin:0;flex:1}
+.count{font-weight:800;font-stretch:72%;font-size:28px;line-height:1;color:var(--red);font-variant-numeric:tabular-nums;white-space:nowrap}
+#slots{list-style:none;margin:16px 0;padding:0;display:grid;gap:8px}
+#slots li{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:10px;align-items:center;min-height:60px;padding:6px 6px 6px 10px;border-radius:10px;background:var(--soft);border:2px solid transparent}
+#slots li.empty{background:none;border:2px dashed var(--line);color:var(--mut)}
+.num{font-weight:800;font-stretch:70%;font-size:30px;line-height:1;color:var(--red);text-align:center}
+.empty .num{color:var(--mut)}
+.rm{border:0;background:none;color:var(--mut);font:600 14px Archivo,sans-serif;text-decoration:underline;cursor:pointer;padding:0 8px;min-height:44px}
+.rm:hover{color:var(--red)}
+.panel label{display:block;font-weight:700;font-size:15px;margin:4px 0 6px}
+#extra{width:100%;font:16px Archivo,sans-serif;color:var(--ink);background:var(--soft);border:2px solid var(--line);border-radius:10px;padding:10px 12px;resize:vertical}
+#extra:focus{outline:none;border-color:var(--ink)}
+.go{width:100%;height:54px;margin-top:14px;border:0;border-radius:10px;background:var(--red);color:#fff;font:800 18px Archivo,sans-serif;font-stretch:85%;text-transform:uppercase;letter-spacing:.02em;cursor:pointer}
+.go:disabled{background:var(--line);color:var(--mut);cursor:not-allowed}
+#hint{margin:8px 0 0;font-size:14px;color:var(--mut);text-align:center}
+#done p{margin:14px 0 0}
+#doneList{margin:12px 0 0;padding-left:22px}
+#doneList li{margin:4px 0}
+.ghost{margin-top:14px;height:46px;padding:0 18px;border:2px solid var(--ink);border-radius:10px;background:none;color:var(--ink);font:700 15px Archivo,sans-serif;cursor:pointer}
+#close{display:none;border:0;background:none;color:var(--ink);font:600 15px Archivo,sans-serif;text-decoration:underline;cursor:pointer;min-height:44px;padding:0 4px}
+.bar,.scrim{display:none}
+@media(max-width:860px){
+.wrap{grid-template-columns:minmax(0,1fr);padding-bottom:110px}
+.panel{position:fixed;left:0;right:0;bottom:0;top:auto;z-index:40;max-height:88vh;border-radius:16px 16px 0 0;border-width:2px 0 0;padding:18px max(5vw,16px) calc(20px + env(safe-area-inset-bottom,0px));transform:translateY(105%);visibility:hidden;transition:transform .25s ease,visibility 0s .25s}
+.panel.open{transform:none;visibility:visible;transition:transform .25s ease}
+#close{display:block}
+.scrim.on{display:block;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:35}
+.bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:25;align-items:center;justify-content:space-between;gap:12px;background:var(--ink);color:var(--bg);padding:10px max(5vw,16px) calc(10px + env(safe-area-inset-bottom,0px))}
+.bar span{font-size:16px}
+.bar b{font-weight:800;font-stretch:72%;font-size:26px}
+.bar button{height:46px;padding:0 18px;border:0;border-radius:10px;background:var(--bg);color:var(--ink);font:800 16px Archivo,sans-serif;font-stretch:85%;text-transform:uppercase;cursor:pointer}
+.bar.full button{background:var(--red);color:#fff}
+}
+@media(max-width:560px){
+.list label{grid-template-columns:26px minmax(0,1fr);padding:11px 4px}
+.gen{grid-column:2}
+.top{padding-top:calc(env(safe-area-inset-top,0px) + 1.75rem);padding-bottom:1.5rem}
+.lead{font-size:16px}
+#g{width:104px;font-size:14px;padding:0 6px}
+#q{font-size:16px;padding:0 40px 0 42px}
+.sbox svg{left:13px}
+}
+@media(prefers-reduced-motion:reduce){.panel,.panel.open{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="top band"><div class="in">
+  <p class="brand">Si stava meglio quando si stava metal</p>
+  <h1>I dischi del 2026</h1>
+  <p class="lead">Scegli i tuoi 5 dischi preferiti tra le <span id="tot">1162</span> uscite dell'anno. Cerca per band o per album e spunta la casella.</p>
+  <p class="draft">Bozza di prova: i voti non vengono salvati.</p>
+</div></header>
+
+<div class="search band"><div class="in">
+  <div class="srow">
+    <div class="sbox">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+      <label class="sr" for="q">Cerca band o album</label>
+      <input id="q" type="search" placeholder="Cerca band o album…" autocomplete="off" autocapitalize="off" spellcheck="false">
+      <button id="clear" type="button" aria-label="Cancella la ricerca" hidden>×</button>
+    </div>
+    <label class="sr" for="g">Genere</label>
+    <select id="g"><option value="">Genere</option></select>
+  </div>
+  <div class="meta"><span id="found">Carico i dischi…</span><span id="note" role="status" aria-live="polite"></span></div>
+</div></div>
+
+<main class="wrap band">
+  <div>
+    <ul id="list" class="list"></ul>
+    <p id="empty" hidden></p>
+  </div>
+  <aside id="panel" class="panel" aria-label="La tua cinquina">
+    <div class="phead"><h2>La tua cinquina</h2><span class="count"><span class="n">0</span>/5</span><button id="close" type="button">Chiudi</button></div>
+    <form id="form">
+      <ol id="slots"></ol>
+      <label for="extra">Manca il tuo disco? (facoltativo)</label>
+      <textarea id="extra" rows="2" placeholder="Band – Album"></textarea>
+      <button id="send" class="go" type="submit" disabled>Invia il voto</button>
+      <p id="hint"></p>
+    </form>
+    <div id="done" hidden>
+      <p><b>Questa è una bozza: il voto non è stato salvato.</b> Nella versione finale qui comparirà il ringraziamento.</p>
+      <ol id="doneList"></ol>
+      <button id="edit" class="ghost" type="button">Modifica la cinquina</button>
+    </div>
+  </aside>
+</main>
+<div id="scrim" class="scrim"></div>
+<div id="bar" class="bar"><span><b class="n">0</b>/5 scelti</span><button id="open" type="button">Rivedi e invia</button></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const MAX=5;
+const MAP={'æ':'ae','ø':'o','œ':'oe','ß':'ss','đ':'d','ł':'l','þ':'th'};
+const norm=s=>s.toLowerCase().replace(/[æøœßđłþ]/g,c=>MAP[c]).normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>n.toLocaleString('it-IT');
+const list=$('#list'),q=$('#q'),g=$('#g'),found=$('#found'),note=$('#note'),empty=$('#empty'),slots=$('#slots'),send=$('#send'),hint=$('#hint'),panel=$('#panel'),bar=$('#bar'),extra=$('#extra'),form=$('#form'),done=$('#done'),scrim=$('#scrim'),sb=$('.search');
+let recs=[],hay=[],rows=[],sel=[],noteT=0;
+
+const sbObs=new ResizeObserver(()=>document.documentElement.style.setProperty('--sh',sb.offsetHeight+'px'));
+sbObs.observe(sb);
+
+function say(msg){note.textContent=msg;clearTimeout(noteT);noteT=setTimeout(()=>{note.textContent=''},4000)}
+
+function filter(scroll){
+  const toks=norm(q.value).split(' ').filter(Boolean),gv=g.value;let n=0;
+  rows.forEach((li,i)=>{const h=hay[i];const ok=(!gv||recs[i][2]===gv)&&toks.every(t=>h[0].includes(t)||h[1].includes(t));li.hidden=!ok;if(ok)n++});
+  $('#clear').hidden=!q.value;
+  found.textContent=(toks.length||gv)?`${fmt(n)} ${n===1?'disco trovato':'dischi trovati'} su ${fmt(recs.length)}`:`${fmt(recs.length)} dischi, in ordine alfabetico`;
+  empty.hidden=n>0;
+  if(!n)empty.textContent='Nessun disco trovato. Se il tuo manca dalla lista, scrivilo nel campo "Manca il tuo disco?" prima di inviare.';
+  if(scroll){const y=list.getBoundingClientRect().top+scrollY-sb.offsetHeight-6;if(scrollY>y)scrollTo({top:y})}
+}
+
+function render(){
+  const k=sel.length;
+  rows.forEach((li,i)=>{const on=sel.includes(i);li.classList.toggle('on',on);li.classList.toggle('off',k>=MAX&&!on)});
+  slots.innerHTML=Array.from({length:MAX},(_,j)=>{const i=sel[j];
+    return i==null?`<li class="empty"><span class="num">${j+1}</span><span>Scegli un disco dalla lista</span></li>`
+    :`<li><span class="num">${j+1}</span><span class="t"><b>${esc(recs[i][0])}</b><span>${esc(recs[i][1])}</span></span><button type="button" class="rm" data-i="${i}" aria-label="Togli ${esc(recs[i][0])}">Togli</button></li>`}).join('');
+  document.querySelectorAll('.n').forEach(e=>{e.textContent=k});
+  send.disabled=k!==MAX;
+  hint.textContent=k===MAX?'Pronto: controlla la cinquina e invia.':`Ancora ${MAX-k} ${MAX-k===1?'disco':'dischi'} da scegliere.`;
+  bar.classList.toggle('full',k===MAX);
+}
+
+function openPanel(){panel.classList.add('open');scrim.classList.add('on');document.body.classList.add('lock')}
+function closePanel(){panel.classList.remove('open');scrim.classList.remove('on');document.body.classList.remove('lock')}
+
+list.addEventListener('change',e=>{
+  const li=e.target.closest('li');if(!li)return;const i=+li.dataset.i;
+  if(e.target.checked){
+    if(sel.length>=MAX){e.target.checked=false;say('Hai già 5 dischi: togline uno per sceglierne un altro.');return}
+    sel.push(i);
+  }else sel=sel.filter(x=>x!==i);
+  render();
+});
+slots.addEventListener('click',e=>{const b=e.target.closest('.rm');if(!b)return;const i=+b.dataset.i;sel=sel.filter(x=>x!==i);rows[i].querySelector('input').checked=false;render()});
+q.addEventListener('input',()=>filter(true));
+g.addEventListener('change',()=>filter(true));
+$('#clear').addEventListener('click',()=>{q.value='';filter(true);q.focus()});
+q.addEventListener('keydown',e=>{
+  if(e.key!=='Enter')return;e.preventDefault();
+  const vis=rows.filter(r=>!r.hidden);
+  if(vis.length===1){const c=vis[0].querySelector('input');c.click();if(c.checked){q.value='';filter(false)}}
+  else if(vis.length>1)say('Più dischi corrispondono: spunta quello giusto o scrivi qualche lettera in più.');
+});
+$('#open').addEventListener('click',openPanel);
+$('#close').addEventListener('click',closePanel);
+scrim.addEventListener('click',closePanel);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closePanel()});
+form.addEventListener('submit',e=>{
+  e.preventDefault();if(sel.length!==MAX)return;
+  const x=extra.value.trim();
+  $('#doneList').innerHTML=sel.map(i=>`<li><b>${esc(recs[i][0])}</b> – ${esc(recs[i][1])}</li>`).join('')+(x?`<li>Segnalato come mancante: ${esc(x)}</li>`:'');
+  form.hidden=true;done.hidden=false;
+});
+$('#edit').addEventListener('click',()=>{done.hidden=true;form.hidden=false});
+
+function start(data){
+  data=data||{};
+  render();
+  fetch('albums.json').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(d=>{
+    recs=d;
+    hay=d.map(r=>{const h=norm(r[0]+' '+r[1]);return [h,h.replace(/ /g,'')]});
+    $('#tot').textContent=fmt(d.length);
+    const gens=[...new Set(d.map(r=>r[2]))].sort((a,b)=>a.localeCompare(b,'it'));
+    g.insertAdjacentHTML('beforeend',gens.map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join(''));
+    list.innerHTML=d.map((r,i)=>`<li data-i="${i}"><label><input type="checkbox" id="d${i}"><span class="box" aria-hidden="true"></span><span class="t"><b>${esc(r[0])}</b><span>${esc(r[1])}</span></span><span class="gen">${esc(r[2])}</span></label></li>`).join('');
+    rows=[...list.children];
+    sel=(data.sel||[]).map(k=>d.findIndex(r=>r[0]+'|'+r[1]===k)).filter(i=>i>=0).slice(0,MAX);
+    sel.forEach(i=>{rows[i].querySelector('input').checked=true});
+    if(data.q)q.value=data.q;
+    if(data.g)g.value=data.g;
+    if(data.extra)extra.value=data.extra;
+    filter(false);render();
+  }).catch(()=>{found.textContent='';empty.hidden=false;empty.textContent='Non riesco a caricare la lista dei dischi. Ricarica la pagina.'});
+}
+
+window.claude?.hot?.snapshot?.(()=>({sel:sel.map(i=>recs[i][0]+'|'+recs[i][1]),q:q.value,g:g.value,extra:extra.value}));
+const hot=window.claude?.hot;
+hot?.ready?hot.ready(start):start(hot?.data??{});
+}
+</script>
+</body>
+</html>
