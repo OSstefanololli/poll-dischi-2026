@@ -159,7 +159,7 @@ legend{font-weight:800;font-stretch:78%;font-size:24px;line-height:1.1;text-tran
   <p class="brand">Si stava meglio quando si stava metal</p>
   <h1>I dischi del 2026</h1>
   <p class="lead">Scegli i tuoi 5 dischi preferiti tra le <span id="tot">1241</span> uscite dell'anno, poi rispondi a qualche domanda su di te.</p>
-  <p class="draft">Bozza di prova: i voti non vengono salvati.</p>
+  <p class="draft" id="draft">Bozza di prova: i voti non vengono salvati.</p>
 </div></header>
 
 <div id="step1">
@@ -217,12 +217,13 @@ legend{font-weight:800;font-stretch:78%;font-size:24px;line-height:1.1;text-tran
     </fieldset>
 
     <button id="send" class="go" type="submit">Invia il voto</button>
+    <p class="err" id="e-send" role="alert"></p>
     <p class="hint2">I campi con <span class="req">*</span> sono obbligatori.</p>
   </form>
 
   <div id="done" hidden>
     <h2>Grazie!</h2>
-    <p><b>Questa è una bozza: il voto non è stato salvato.</b> Nella versione finale qui comparirà il ringraziamento.</p>
+    <p id="donemsg"><b>Questa è una bozza: il voto non è stato salvato.</b> Nella versione finale qui comparirà il ringraziamento.</p>
     <div class="verdict" id="verdict"></div>
     <dl id="doneList"></dl>
     <button id="edit" class="ghost" type="button">Modifica le risposte</button>
@@ -236,6 +237,8 @@ legend{font-weight:800;font-stretch:78%;font-size:24px;line-height:1.1;text-tran
 {
 const $=s=>document.querySelector(s);
 const MAX=5,MAXGEN=3;
+// Indirizzo dell'app web Apps Script che scrive nel foglio Google. Vuoto: i voti non vengono inviati.
+const ENDPOINT='';
 const SESSO=['Uomo','Donna','Altro','Preferisco non dirlo'];
 const ETA=['Meno di 18','18–24','25–34','35–44','45–54','55–64','65 e oltre'];
 const ZONE=[['Nord','sopra Firenze'],['Centro','tra Firenze e Napoli, comprese'],['Sud','sotto Napoli'],['Isole','se attorno hai acqua'],['Estero','fuori dall\'Italia']];
@@ -250,6 +253,11 @@ let recs=[],hay=[],rows=[],sel=[],noteT=0,worst=null;
 
 const sbObs=new ResizeObserver(()=>document.documentElement.style.setProperty('--sh',sb.offsetHeight+'px'));
 sbObs.observe(sb);
+
+if(ENDPOINT)$('#draft').textContent='Pagina di prova: i voti finiscono nel foglio di test.';
+let myId='';
+try{myId=localStorage.getItem('poll26-id')||''}catch(e){}
+if(!myId){myId=crypto.randomUUID?crypto.randomUUID():'t'+Date.now().toString(36)+Math.random().toString(36).slice(2);try{localStorage.setItem('poll26-id',myId)}catch(e){}}
 
 const pill=(type,name,v,inner)=>`<label class="pill"><input type="${type}" name="${name}" value="${esc(v)}"><span>${inner||esc(v)}</span></label>`;
 $('#o-sesso').innerHTML=SESSO.map(v=>pill('radio','sesso',v)).join('');
@@ -360,7 +368,18 @@ form2.addEventListener('submit',e=>{
   $('#verdict').innerHTML=`<b>${title}</b>${esc(txt)}`;
   const rowsOut=[['I tuoi 5 dischi',`<ol>${sel.map(i=>`<li>${esc(label(i))}</li>`).join('')}</ol>`],['Peggior album',worst==null?'—':esc(label(worst))],['Manca dalla lista',esc(fd.get('mancante').trim()||'—')],['Nome',esc(fd.get('nome').trim())],['Sesso',esc(fd.get('sesso'))],['Fascia di età',esc(fd.get('eta'))],['Da dove ci ascolti',esc(fd.get('zona'))],['Generi che ascolti',esc(gen.join(', '))],['Power metal o Viriditas',esc(fd.get('power'))]];
   $('#doneList').innerHTML=rowsOut.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('');
-  form2.hidden=true;done.hidden=false;scrollTo({top:step2.offsetTop-10});
+  const show=()=>{form2.hidden=true;done.hidden=false;scrollTo({top:step2.offsetTop-10})};
+  if(!ENDPOINT){show();return}
+  const payload={id:myId,dischi:sel.map(label),peggiore:worst==null?'':label(worst),mancante:fd.get('mancante').trim(),nome:fd.get('nome').trim(),sesso:fd.get('sesso'),eta:fd.get('eta'),zona:fd.get('zona'),generi:gen,power:fd.get('power'),verdetto:title};
+  const btn=$('#send'),es=$('#e-send');
+  es.textContent='';btn.disabled=true;btn.textContent='Invio in corso…';
+  fetch(ENDPOINT,{method:'POST',body:JSON.stringify(payload)})
+    .then(r=>r.json())
+    .then(r=>{if(!r||!r.ok)throw new Error(r&&r.errore);
+      $('#donemsg').textContent=r.aggiornato?'Voto aggiornato: abbiamo sostituito le risposte che avevi già mandato.':'Il tuo voto è arrivato. Se cambi idea puoi modificare le risposte e rimandarle: conta l\'ultimo invio.';
+      show()})
+    .catch(()=>{es.textContent='Non sono riuscito a inviare il voto. Controlla la connessione e riprova.'})
+    .finally(()=>{btn.disabled=false;btn.textContent='Invia il voto'});
 });
 $('#edit').addEventListener('click',()=>{done.hidden=true;form2.hidden=false});
 
