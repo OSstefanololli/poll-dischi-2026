@@ -46,9 +46,6 @@ h1{font:800 clamp(40px,7vw,60px)/1 var(--t);font-stretch:70%;text-transform:uppe
 #g{height:54px;width:min(34%,230px);font:500 15px var(--b);color:var(--ink);background:var(--panel);border:2px solid var(--line);border-radius:0;padding:0 10px}
 #g.set{border-color:var(--red);background:var(--tint)}
 .meta{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 16px;margin-top:8px;font-size:14px;color:var(--mut);min-height:21px}
-.mleft{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px}
-#gclear{border:1px solid var(--red);border-radius:0;background:none;color:var(--red);font:700 13px/1 var(--b);padding:5px 10px;cursor:pointer}
-#gclear:hover,#gclear:focus-visible{background:var(--red);color:var(--bg);outline:none}
 #note{color:var(--red);font-weight:700}
 .wrap{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:clamp(24px,4vw,56px);max-width:1240px;margin:0 auto;padding-block:6px 64px}
 .list{list-style:none;margin:0;padding:0}
@@ -193,7 +190,7 @@ legend{font-size:24px;font-stretch:78%;line-height:1.1;color:var(--red);padding:
     <label class="sr" for="g">Genere</label>
     <select id="g"><option value="">Genere</option></select>
   </div>
-  <div class="meta"><span class="mleft"><span id="found">Carico i dischi…</span><button id="gclear" type="button" hidden>Tutti i generi ×</button></span><span id="note" role="status" aria-live="polite"></span></div>
+  <div class="meta"><span id="found">Carico i dischi…</span><span id="note" role="status" aria-live="polite"></span></div>
 </div></div>
 
 <main class="wrap band">
@@ -293,7 +290,7 @@ function filter(scroll){
   const toks=norm(q.value).split(' ').filter(Boolean),gv=g.value;let n=0,elsewhere=0;
   rows.forEach((li,i)=>{const h=hay[i];const hit=toks.every(t=>h[0].includes(t)||h[1].includes(t));const ok=hit&&(!gv||recs[i][2]===gv);li.hidden=!ok;if(ok)n++;else if(hit&&toks.length)elsewhere++});
   $('#clear').hidden=!q.value;
-  g.classList.toggle('set',!!gv);$('#gclear').hidden=!gv;
+  g.classList.toggle('set',!!gv);
   const dischi=k=>`${fmt(k)} ${k===1?'disco':'dischi'}`;
   found.textContent=gv?`${dischi(n)} di ${gv}`:toks.length?`${fmt(n)} ${n===1?'disco trovato':'dischi trovati'} su ${fmt(recs.length)}`:`${fmt(recs.length)} dischi, in ordine alfabetico`;
   const allg='<button type="button" class="allg">Cerca in tutti i generi</button>';
@@ -359,7 +356,6 @@ slots.addEventListener('click',e=>{const b=e.target.closest('.rm');if(!b)return;
 q.addEventListener('input',()=>filter(true));
 g.addEventListener('change',()=>filter(true));
 function allGenres(){g.value='';filter(true)}
-$('#gclear').addEventListener('click',()=>{allGenres();g.focus()});
 empty.addEventListener('click',e=>{if(e.target.closest('.allg')){allGenres();q.focus()}});
 $('#clear').addEventListener('click',()=>{q.value='';filter(true);q.focus()});
 q.addEventListener('keydown',e=>{
