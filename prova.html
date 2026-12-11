@@ -44,7 +44,11 @@ h1{font:800 clamp(40px,7vw,60px)/1 var(--t);font-stretch:70%;text-transform:uppe
 #clear{position:absolute;right:6px;width:42px;height:42px;border:0;background:none;color:var(--mut);font-size:26px;line-height:1;cursor:pointer}
 #clear:hover{color:var(--ink)}
 #g{height:54px;width:min(34%,230px);font:500 15px var(--b);color:var(--ink);background:var(--panel);border:2px solid var(--line);border-radius:0;padding:0 10px}
-.meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px;margin-top:8px;font-size:14px;color:var(--mut);min-height:21px}
+#g.set{border-color:var(--red);background:var(--tint)}
+.meta{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 16px;margin-top:8px;font-size:14px;color:var(--mut);min-height:21px}
+.mleft{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px}
+#gclear{border:1px solid var(--red);border-radius:0;background:none;color:var(--red);font:700 13px/1 var(--b);padding:5px 10px;cursor:pointer}
+#gclear:hover,#gclear:focus-visible{background:var(--red);color:var(--bg);outline:none}
 #note{color:var(--red);font-weight:700}
 .wrap{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:clamp(24px,4vw,56px);max-width:1240px;margin:0 auto;padding-block:6px 64px}
 .list{list-style:none;margin:0;padding:0}
@@ -65,7 +69,12 @@ input:focus-visible+.box,.pill input:focus-visible+span{outline:3px solid rgba(2
 .t span{color:var(--soft);overflow-wrap:anywhere}
 .gen{display:flex;flex-direction:column;align-items:flex-end;text-align:right;font-size:13px;line-height:1.35;color:var(--mut);white-space:nowrap}
 .naz{color:var(--soft)}
-#empty{padding:32px 10px;color:var(--mut)}
+#empty{padding:28px 10px;color:var(--mut)}
+#empty p{margin:0}
+#empty b{color:var(--ink)}
+#empty.more{padding-top:18px}
+.allg{margin-top:14px;height:44px;padding:0 18px;border:2px solid var(--red);border-radius:0;background:var(--red);color:var(--bg);font:800 15px/1 var(--t);font-stretch:85%;text-transform:uppercase;letter-spacing:.03em;cursor:pointer}
+.more .allg{background:none;color:var(--red)}
 .panel{position:sticky;top:calc(var(--sh) + 16px);align-self:start;max-height:calc(100vh - var(--sh) - 32px);overflow:auto;padding:22px 20px;background:var(--panel);border-top:3px solid var(--red)}
 .phead{display:flex;align-items:baseline;gap:12px}
 .phead h2,.f2 h2,legend{font-family:var(--t);font-weight:800;text-transform:uppercase}
@@ -184,13 +193,13 @@ legend{font-size:24px;font-stretch:78%;line-height:1.1;color:var(--red);padding:
     <label class="sr" for="g">Genere</label>
     <select id="g"><option value="">Genere</option></select>
   </div>
-  <div class="meta"><span id="found">Carico i dischi…</span><span id="note" role="status" aria-live="polite"></span></div>
+  <div class="meta"><span class="mleft"><span id="found">Carico i dischi…</span><button id="gclear" type="button" hidden>Tutti i generi ×</button></span><span id="note" role="status" aria-live="polite"></span></div>
 </div></div>
 
 <main class="wrap band">
   <div>
     <ul id="list" class="list"></ul>
-    <p id="empty" hidden></p>
+    <div id="empty" hidden></div>
   </div>
   <aside id="panel" class="panel" aria-label="La tua cinquina">
     <div class="phead"><h2>La tua cinquina</h2><span class="count"><span class="n">0</span>/5</span><button id="close" type="button">Chiudi</button></div>
@@ -281,12 +290,18 @@ function say(msg){note.textContent=msg;clearTimeout(noteT);noteT=setTimeout(()=>
 const label=i=>recs[i][0]+' – '+recs[i][1];
 
 function filter(scroll){
-  const toks=norm(q.value).split(' ').filter(Boolean),gv=g.value;let n=0;
-  rows.forEach((li,i)=>{const h=hay[i];const ok=(!gv||recs[i][2]===gv)&&toks.every(t=>h[0].includes(t)||h[1].includes(t));li.hidden=!ok;if(ok)n++});
+  const toks=norm(q.value).split(' ').filter(Boolean),gv=g.value;let n=0,elsewhere=0;
+  rows.forEach((li,i)=>{const h=hay[i];const hit=toks.every(t=>h[0].includes(t)||h[1].includes(t));const ok=hit&&(!gv||recs[i][2]===gv);li.hidden=!ok;if(ok)n++;else if(hit&&toks.length)elsewhere++});
   $('#clear').hidden=!q.value;
-  found.textContent=(toks.length||gv)?`${fmt(n)} ${n===1?'disco trovato':'dischi trovati'} su ${fmt(recs.length)}`:`${fmt(recs.length)} dischi, in ordine alfabetico`;
-  empty.hidden=n>0;
-  if(!n)empty.textContent='Nessun disco trovato. Se il tuo manca dalla lista, potrai scriverlo nel passo successivo.';
+  g.classList.toggle('set',!!gv);$('#gclear').hidden=!gv;
+  const dischi=k=>`${fmt(k)} ${k===1?'disco':'dischi'}`;
+  found.textContent=gv?`${dischi(n)} di ${gv}`:toks.length?`${fmt(n)} ${n===1?'disco trovato':'dischi trovati'} su ${fmt(recs.length)}`:`${fmt(recs.length)} dischi, in ordine alfabetico`;
+  const allg='<button type="button" class="allg">Cerca in tutti i generi</button>';
+  empty.classList.toggle('more',n>0);
+  if(!n&&elsewhere)empty.innerHTML=`<p>Nessun disco di <b>${esc(gv)}</b> corrisponde alla ricerca, ma ${elsewhere===1?'ce n’è 1':`ce ne sono ${fmt(elsewhere)}`} in altri generi.</p>${allg}`;
+  else if(!n)empty.innerHTML='<p>Nessun disco trovato. Se il tuo manca dalla lista, potrai scriverlo nel passo successivo.</p>';
+  else if(elsewhere)empty.innerHTML=`<p>${elsewhere===1?'Un altro disco corrisponde':`Altri ${fmt(elsewhere)} dischi corrispondono`} alla ricerca in altri generi.</p>${allg}`;
+  empty.hidden=n>0&&!elsewhere;
   if(scroll){const y=list.getBoundingClientRect().top+scrollY-sb.offsetHeight-6;if(scrollY>y)scrollTo({top:y})}
 }
 
@@ -343,6 +358,9 @@ list.addEventListener('change',e=>{
 slots.addEventListener('click',e=>{const b=e.target.closest('.rm');if(!b)return;const i=+b.dataset.i;sel=sel.filter(x=>x!==i);rows[i].querySelector('input').checked=false;render()});
 q.addEventListener('input',()=>filter(true));
 g.addEventListener('change',()=>filter(true));
+function allGenres(){g.value='';filter(true)}
+$('#gclear').addEventListener('click',()=>{allGenres();g.focus()});
+empty.addEventListener('click',e=>{if(e.target.closest('.allg')){allGenres();q.focus()}});
 $('#clear').addEventListener('click',()=>{q.value='';filter(true);q.focus()});
 q.addEventListener('keydown',e=>{
   if(e.key!=='Enter')return;e.preventDefault();
